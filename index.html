@@ -2,200 +2,286 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07152f">
-  <title>LA MAISON UNIVERS AI</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#07152f;color:#fff;font-family:Arial,sans-serif}
-    header{padding:22px 15px;text-align:center;background:linear-gradient(130deg,#102e68,#07152f)}
-    header h1{color:#ffd700;font-size:25px;margin:5px}
-    header p{color:#d5e3ff}
-    .creator{color:#ffd700;font-weight:bold}
-    nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}
-    button{border:0;border-radius:10px;padding:12px;background:#1558bd;color:white;font-weight:bold;cursor:pointer}
-    button:hover{background:#287bfa}
-    main{max-width:850px;margin:auto;padding:15px}
-    .card{background:#10264c;border:1px solid #284878;border-radius:16px;padding:18px;margin:14px 0}
-    h2{color:#ffd700}
-    input,textarea{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #45628e;background:#07152f;color:white}
-    textarea{min-height:100px;resize:vertical}
-    .hidden{display:none}
-    .message{background:#07152f;padding:12px;border-radius:10px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-    .muted{color:#b7c8e7;font-size:13px}
-    footer{text-align:center;padding:25px;color:#b7c8e7}
-    .gold{color:#ffd700}
-    #status{color:#ffd700}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152f">
+<title>LA MAISON UNIVERS AI</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07152f;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 12px;background:linear-gradient(135deg,#123d85,#07152f)}
+header h1{color:#ffd700;font-size:26px}
+header p{color:#d9e6ff}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px}
+button{background:#1764cf;color:white;border:0;border-radius:10px;padding:12px 15px;font-weight:bold;cursor:pointer}
+button:hover{background:#3486fa}
+main{max-width:900px;margin:auto;padding:12px}
+.card{background:#10264c;border:1px solid #294a7b;border-radius:16px;padding:18px;margin:14px 0}
+h2{color:#ffd700}
+input,textarea{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #47638e;background:#07152f;color:white}
+textarea{min-height:90px}
+.hidden{display:none}
+.message{background:#07152f;border-radius:10px;padding:12px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.google{background:white;color:#222;width:100%}
+.muted{color:#b9cbea;font-size:13px}
+.gold{color:#ffd700}
+footer{text-align:center;padding:25px;color:#b9cbea}
+#status{color:#ffd700}
+</style>
 </head>
 <body>
+
 <header>
-  <h1>🏠 LA MAISON UNIVERS AI</h1>
-  <p>Une maison pleine d'idées et de connaissances 🌍</p>
-  <div class="creator">Créateur : Mathias Diarra 🇲🇱</div>
+<h1>🏠 LA MAISON UNIVERS AI</h1>
+<p>Une maison pleine d'idées et de connaissances 🌍</p>
+<p class="gold"><b>Créateur : Mathias Diarra 🇲🇱</b></p>
 </header>
 
 <nav>
-  <button onclick="show('home')">Accueil</button>
-  <button onclick="show('account')">Mon compte</button>
-  <button onclick="show('assistant')">Assistant IA</button>
-  <button onclick="show('community')">Communauté</button>
+<button onclick="showPage('home')">Accueil</button>
+<button onclick="showPage('account')">👤 Mon compte</button>
+<button onclick="showPage('assistant')">🤖 Assistant IA</button>
+<button onclick="showPage('community')">🌍 Communauté</button>
 </nav>
 
 <main>
-  <section id="home" class="card">
-    <h2>Bienvenue dans la Maison 🌍</h2>
-    <p>Découvre, apprends, pose tes questions et développe ton intelligence.</p>
-    <p>Une plateforme créée au Mali pour le monde entier.</p>
-    <button onclick="show('assistant')">Découvrir l'assistant</button>
-  </section>
 
-  <section id="account" class="card hidden">
-    <h2>👤 Mon compte</h2>
-    <p id="authStatus">Tu n'es pas connecté.</p>
-    <input id="email" type="email" placeholder="Adresse e-mail">
-    <input id="password" type="password" placeholder="Mot de passe">
-    <button onclick="register()">Créer un compte</button>
-    <button onclick="login()">Se connecter</button>
-    <button onclick="logout()">Déconnexion</button>
-  </section>
+<section id="home" class="card">
+<h2>Bienvenue dans la Maison 🌍</h2>
+<p>Découvre, apprends, pose tes questions et développe ton intelligence.</p>
+<p>Une plateforme créée au Mali pour le monde entier.</p>
+<button onclick="showPage('account')">Créer mon compte</button>
+<button onclick="showPage('assistant')">Parler à l'assistant</button>
+</section>
 
-  <section id="assistant" class="card hidden">
-    <h2>🤖 Assistant intelligent</h2>
-    <p class="muted">Pose tes questions à l'assistant.</p>
-    <div id="chat">
-      <div class="message">Bonjour ! Bienvenue dans LA MAISON UNIVERS AI.</div>
-    </div>
-    <textarea id="question" placeholder="Écris ta question ici..."></textarea>
-    <button onclick="ask()">Envoyer</button>
-  </section>
+<section id="account" class="card hidden">
+<h2>👤 Mon espace personnel</h2>
+<p id="authStatus">Chargement du compte...</p>
 
-  <section id="community" class="card hidden">
-    <h2>🌍 Le Grand Salon</h2>
-    <p>Partage tes idées avec la communauté.</p>
-    <textarea id="postText" placeholder="Écris une publication..."></textarea>
-    <button onclick="publish()">Publier</button>
-    <p id="postStatus" class="muted"></p>
-    <div id="posts"></div>
-  </section>
+<div id="authForms">
+<h3>Créer un compte</h3>
+<input id="firstName" placeholder="Prénom">
+<input id="lastName" placeholder="Nom">
+<input id="email" type="email" placeholder="Adresse e-mail">
+<input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)">
+<button onclick="register()">Créer mon compte</button>
+
+<hr style="border-color:#345078;margin:20px 0">
+
+<h3>Continuer avec mon compte</h3>
+<input id="loginEmail" type="email" placeholder="Adresse e-mail">
+<input id="loginPassword" type="password" placeholder="Mot de passe">
+<button onclick="login()">Me connecter</button>
+
+<p style="text-align:center">OU</p>
+<button class="google" onclick="googleLogin()">🌐 Continuer avec Google</button>
+</div>
+
+<div id="profile" class="hidden">
+<h3 class="gold">Bienvenue dans ton espace !</h3>
+<p id="profileInfo"></p>
+<button onclick="logout()">Se déconnecter</button>
+</div>
+
+<p id="accountMessage" class="muted"></p>
+</section>
+
+<section id="assistant" class="card hidden">
+<h2>🤖 Assistant intelligent</h2>
+<p>Pose tes questions à l'assistant.</p>
+<div id="chat">
+<div class="message">Bonjour ! Bienvenue dans LA MAISON UNIVERS AI.</div>
+</div>
+<textarea id="question" placeholder="Écris ta question ici..."></textarea>
+<button onclick="ask()">Envoyer</button>
+<p class="muted">Mode démonstration : le moteur IA Internet sera connecté séparément.</p>
+</section>
+
+<section id="community" class="card hidden">
+<h2>🌍 Le Grand Salon</h2>
+<p>Bienvenue dans notre communauté.</p>
+<p id="communityUser" class="muted">Connecte-toi pour accéder à ton espace.</p>
+<textarea id="postText" placeholder="Écris une publication..."></textarea>
+<button onclick="publish()">Publier</button>
+<p id="postStatus" class="muted"></p>
+<div id="posts"></div>
+</section>
+
 </main>
 
 <footer>
-  <p class="gold">LA MAISON UNIVERS AI</p>
-  <p>Créée par Mathias Diarra 🇲🇱</p>
-  <p>© 2026 — Tous droits réservés</p>
-  <p id="status">Configuration en attente</p>
+<p class="gold"><b>LA MAISON UNIVERS AI</b></p>
+<p>Créée par Mathias Diarra 🇲🇱</p>
+<p>© 2026 — Tous droits réservés</p>
+<p id="status">Initialisation...</p>
 </footer>
 
-<script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+<script>
+const SUPABASE_URL='https://cewbsshgyaafoqmywbfd.supabase.co';
+const SUPABASE_KEY='sb_publishable_0C2634cGa6sr-jhaMNxqng_1-d09c3M';
 
-// Configuration publique du projet Supabase
-const SUPABASE_URL = 'https://cewbsshgyaafoqmywbfd.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_0C2634cGa6sr-jhaMNxqng_1-d09c3M';
+let supabase=null;
+let currentUser=null;
 
-const configured =
-  SUPABASE_ANON_KEY.startsWith('sb_publishable_') ||
-  SUPABASE_ANON_KEY.startsWith('eyJ');
+if(window.supabase && SUPABASE_KEY.startsWith('sb_publishable_')){
+  supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  document.getElementById('status').textContent='Supabase configuré';
+}else{
+  document.getElementById('status').textContent='Clé publique Supabase à configurer';
+}
 
-const supabase = configured
-  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-  : null;
-
-const $ = id => document.getElementById(id);
-
-window.show = function(section){
+function showPage(page){
   ['home','account','assistant','community'].forEach(id=>{
-    $(id).classList.toggle('hidden',id!==section);
+    document.getElementById(id).classList.toggle('hidden',id!==page);
   });
-};
+}
 
-function setStatus(message){
-  $('status').textContent=message;
+function accountMessage(message){
+  document.getElementById('accountMessage').textContent=message;
 }
 
 async function refreshUser(){
   if(!supabase)return;
-  const {data:{user}}=await supabase.auth.getUser();
-  $('authStatus').textContent=user
-    ? 'Connecté : '+user.email
-    : 'Tu n’es pas connecté.';
+  const {data,error}=await supabase.auth.getUser();
+  if(error)return;
+
+  currentUser=data.user;
+
+  const status=document.getElementById('authStatus');
+  const forms=document.getElementById('authForms');
+  const profile=document.getElementById('profile');
+
+  if(currentUser){
+    const first=currentUser.user_metadata?.first_name || '';
+    const last=currentUser.user_metadata?.last_name || '';
+    status.textContent='Compte connecté';
+    document.getElementById('profileInfo').textContent=
+      first+' '+last+' — '+currentUser.email;
+    forms.classList.add('hidden');
+    profile.classList.remove('hidden');
+    document.getElementById('communityUser').textContent=
+      'Connecté : '+currentUser.email;
+  }else{
+    status.textContent='Tu n’es pas connecté.';
+    forms.classList.remove('hidden');
+    profile.classList.add('hidden');
+    document.getElementById('communityUser').textContent=
+      'Connecte-toi pour accéder à ton espace.';
+  }
 }
 
-window.register=async function(){
-  if(!supabase)return alert('Configure d’abord la clé publique.');
-  const email=$('email').value.trim();
-  const password=$('password').value;
-  if(!email||password.length<6)
-    return alert('Entre un e-mail et un mot de passe de 6 caractères minimum.');
-  const {error}=await supabase.auth.signUp({email,password});
-  if(error)return alert(error.message);
-  alert('Inscription envoyée. Vérifie ton e-mail si une confirmation est demandée.');
-  refreshUser();
-};
+async function register(){
+  if(!supabase)return alert('Configure la clé publique Supabase.');
+  const first=document.getElementById('firstName').value.trim();
+  const last=document.getElementById('lastName').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
 
-window.login=async function(){
-  if(!supabase)return alert('Configure d’abord la clé publique.');
-  const {error}=await supabase.auth.signInWithPassword({
-    email:$('email').value.trim(),
-    password:$('password').value
+  if(!first || !last || !email || password.length<6){
+    return accountMessage('Remplis tous les champs. Mot de passe : 6 caractères minimum.');
+  }
+
+  const {data,error}=await supabase.auth.signUp({
+    email,
+    password,
+    options:{
+      data:{first_name:first,last_name:last},
+      emailRedirectTo:location.origin+location.pathname
+    }
   });
-  if(error)return alert(error.message);
-  await refreshUser();
-  alert('Connexion réussie !');
-};
 
-window.logout=async function(){
+  if(error)return accountMessage('Erreur : '+error.message);
+
+  accountMessage(data.session
+    ? 'Compte créé avec succès !'
+    : 'Inscription envoyée. Vérifie ton e-mail pour confirmer ton compte.');
+
+  await refreshUser();
+}
+
+async function login(){
+  if(!supabase)return alert('Supabase non configuré.');
+  const email=document.getElementById('loginEmail').value.trim();
+  const password=document.getElementById('loginPassword').value;
+
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  if(error)return accountMessage('Erreur : '+error.message);
+
+  accountMessage('Connexion réussie !');
+  await refreshUser();
+}
+
+async function googleLogin(){
+  if(!supabase)return alert('Supabase non configuré.');
+  const {error}=await supabase.auth.signInWithOAuth({
+    provider:'google',
+    options:{redirectTo:location.origin+location.pathname}
+  });
+  if(error)accountMessage('Erreur Google : '+error.message);
+}
+
+async function logout(){
   if(!supabase)return;
   const {error}=await supabase.auth.signOut();
-  if(error)return alert(error.message);
+  if(error)return accountMessage(error.message);
+  accountMessage('Déconnexion réussie.');
   await refreshUser();
-};
+}
 
-window.ask=function(){
-  const question=$('question').value.trim();
-  if(!question)return;
-  const chat=$('chat');
+function ask(){
+  const input=document.getElementById('question');
+  const q=input.value.trim();
+  if(!q)return;
+
+  const chat=document.getElementById('chat');
+
   const user=document.createElement('div');
   user.className='message';
-  user.textContent='Vous : '+question;
+  user.textContent='Vous : '+q;
   chat.appendChild(user);
 
   const answer=document.createElement('div');
   answer.className='message';
-  answer.textContent=getLocalAnswer(question);
+  answer.textContent=localAnswer(q);
   chat.appendChild(answer);
-  $('question').value='';
-};
 
-function getLocalAnswer(q){
-  const text=q.toLowerCase();
-  if(text.includes('qui t')||text.includes('créé')||text.includes('créateur'))
-    return 'Je suis LA MAISON UNIVERS AI, un projet créé par Mathias Diarra au Mali.';
-  if(text.includes('bonjour')||text.includes('salut'))
-    return 'Bonjour ! Bienvenue dans LA MAISON UNIVERS AI. Comment puis-je t’aider ?';
-  if(text.includes('math'))
-    return 'Je peux t’aider à apprendre les mathématiques. Exemple : 2x + 4 = 10, donc 2x = 6 et x = 3.';
-  if(text.includes('jeu'))
-    return 'Pour créer un jeu, commence par choisir son idée, puis construis les règles et programme-le avec JavaScript.';
-  return 'Merci pour ta question ! Cet assistant fonctionne actuellement en mode démonstration locale. Le moteur IA en ligne sera connecté séparément.';
+  input.value='';
 }
 
-window.publish=async function(){
-  $('postStatus').textContent=
-    'La publication en base nécessite de vérifier le schéma de ton ancienne table.';
-  alert('Aucune donnée n’a été modifiée. Nous allons d’abord vérifier tes anciennes tables pour connecter les publications correctement.');
-};
+function localAnswer(q){
+  const t=q.toLowerCase();
+
+  if(t.includes('bonjour')||t.includes('salut'))
+    return 'Bonjour ! Bienvenue dans LA MAISON UNIVERS AI.';
+  if(t.includes('créateur')||t.includes('qui t')||t.includes('créé'))
+    return 'Je suis LA MAISON UNIVERS AI, un projet créé par Mathias Diarra au Mali.';
+  if(t.includes('heure')||t.includes('date'))
+    return 'Date et heure de ton appareil : '+new Date().toLocaleString('fr-FR');
+  if(t.includes('math'))
+    return 'Exemple : 2x + 4 = 10. Alors 2x = 6 et x = 3.';
+  if(t.includes('jeu'))
+    return 'Pour créer un jeu, imagine les règles, crée les personnages et programme avec JavaScript.';
+  return 'Merci pour ta question ! Le véritable moteur IA connecté à Internet sera ajouté dans une prochaine étape.';
+}
+
+async function publish(){
+  if(!supabase)return alert('Supabase non configuré.');
+  if(!currentUser)return alert('Connecte-toi avant de publier.');
+  document.getElementById('postStatus').textContent=
+    'Compte vérifié. La connexion à ton ancienne table de publications sera ajoutée après vérification de son schéma.';
+  alert('Aucune donnée n’a été modifiée. Nous protégeons tes anciennes tables.');
+}
 
 if(supabase){
-  setStatus('Supabase configuré');
   refreshUser();
-  supabase.auth.onAuthStateChange(()=>refreshUser());
+  supabase.auth.onAuthStateChange(()=>{
+    refreshUser();
+  });
 }else{
-  setStatus('Ajoute ta clé publique Supabase');
+  document.getElementById('authStatus').textContent='Configuration Supabase requise.';
 }
 </script>
+
 </body>
 </html>
