@@ -1,31 +1,201 @@
+
 <!DOCTYPE html>
-<!--
-  This file is the entry for ALL routes, including /preview/* canvas iframes.
-  Fonts are loaded here as non-blocking <link> tags (not CSS @import, which is render-blocking).
--->
-<html lang="en" style="height: 100%">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152f">
+  <title>LA MAISON UNIVERS AI</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#07152f;color:#fff;font-family:Arial,sans-serif}
+    header{padding:22px 15px;text-align:center;background:linear-gradient(130deg,#102e68,#07152f)}
+    header h1{color:#ffd700;font-size:25px;margin:5px}
+    header p{color:#d5e3ff}
+    .creator{color:#ffd700;font-weight:bold}
+    nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}
+    button{border:0;border-radius:10px;padding:12px;background:#1558bd;color:white;font-weight:bold;cursor:pointer}
+    button:hover{background:#287bfa}
+    main{max-width:850px;margin:auto;padding:15px}
+    .card{background:#10264c;border:1px solid #284878;border-radius:16px;padding:18px;margin:14px 0}
+    h2{color:#ffd700}
+    input,textarea{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #45628e;background:#07152f;color:white}
+    textarea{min-height:100px;resize:vertical}
+    .hidden{display:none}
+    .message{background:#07152f;padding:12px;border-radius:10px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+    .muted{color:#b7c8e7;font-size:13px}
+    footer{text-align:center;padding:25px;color:#b7c8e7}
+    .gold{color:#ffd700}
+    #status{color:#ffd700}
+  </style>
+</head>
+<body>
+<header>
+  <h1>🏠 LA MAISON UNIVERS AI</h1>
+  <p>Une maison pleine d'idées et de connaissances 🌍</p>
+  <div class="creator">Créateur : Mathias Diarra 🇲🇱</div>
+</header>
 
-    <meta property="og:title" content="Mockup Canvas" />
-    <meta property="og:description" content="UI prototyping sandbox with infinite canvas" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mockup Canvas" />
-    <meta name="twitter:description" content="UI prototyping sandbox with infinite canvas" />
+<nav>
+  <button onclick="show('home')">Accueil</button>
+  <button onclick="show('account')">Mon compte</button>
+  <button onclick="show('assistant')">Assistant IA</button>
+  <button onclick="show('community')">Communauté</button>
+</nav>
 
-    <title>Mockup Canvas</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
-    <!-- Non-blocking font bundle: renders with fallback fonts immediately, swaps in when loaded -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" media="print" onload="this.media='all'"
-          href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"></noscript>
-  </head>
-  <body style="height: 100%; margin: 0">
-    <div id="root" style="height: 100%"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<main>
+  <section id="home" class="card">
+    <h2>Bienvenue dans la Maison 🌍</h2>
+    <p>Découvre, apprends, pose tes questions et développe ton intelligence.</p>
+    <p>Une plateforme créée au Mali pour le monde entier.</p>
+    <button onclick="show('assistant')">Découvrir l'assistant</button>
+  </section>
+
+  <section id="account" class="card hidden">
+    <h2>👤 Mon compte</h2>
+    <p id="authStatus">Tu n'es pas connecté.</p>
+    <input id="email" type="email" placeholder="Adresse e-mail">
+    <input id="password" type="password" placeholder="Mot de passe">
+    <button onclick="register()">Créer un compte</button>
+    <button onclick="login()">Se connecter</button>
+    <button onclick="logout()">Déconnexion</button>
+  </section>
+
+  <section id="assistant" class="card hidden">
+    <h2>🤖 Assistant intelligent</h2>
+    <p class="muted">Pose tes questions à l'assistant.</p>
+    <div id="chat">
+      <div class="message">Bonjour ! Bienvenue dans LA MAISON UNIVERS AI.</div>
+    </div>
+    <textarea id="question" placeholder="Écris ta question ici..."></textarea>
+    <button onclick="ask()">Envoyer</button>
+  </section>
+
+  <section id="community" class="card hidden">
+    <h2>🌍 Le Grand Salon</h2>
+    <p>Partage tes idées avec la communauté.</p>
+    <textarea id="postText" placeholder="Écris une publication..."></textarea>
+    <button onclick="publish()">Publier</button>
+    <p id="postStatus" class="muted"></p>
+    <div id="posts"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="gold">LA MAISON UNIVERS AI</p>
+  <p>Créée par Mathias Diarra 🇲🇱</p>
+  <p>© 2026 — Tous droits réservés</p>
+  <p id="status">Configuration en attente</p>
+</footer>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Configuration publique du projet Supabase
+const SUPABASE_URL = 'https://cewbsshgyaafoqmywbfd.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_0C2634cGa6sr-jhaMNxqng_1-d09c3M';
+
+const configured =
+  SUPABASE_ANON_KEY.startsWith('sb_publishable_') ||
+  SUPABASE_ANON_KEY.startsWith('eyJ');
+
+const supabase = configured
+  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+const $ = id => document.getElementById(id);
+
+window.show = function(section){
+  ['home','account','assistant','community'].forEach(id=>{
+    $(id).classList.toggle('hidden',id!==section);
+  });
+};
+
+function setStatus(message){
+  $('status').textContent=message;
+}
+
+async function refreshUser(){
+  if(!supabase)return;
+  const {data:{user}}=await supabase.auth.getUser();
+  $('authStatus').textContent=user
+    ? 'Connecté : '+user.email
+    : 'Tu n’es pas connecté.';
+}
+
+window.register=async function(){
+  if(!supabase)return alert('Configure d’abord la clé publique.');
+  const email=$('email').value.trim();
+  const password=$('password').value;
+  if(!email||password.length<6)
+    return alert('Entre un e-mail et un mot de passe de 6 caractères minimum.');
+  const {error}=await supabase.auth.signUp({email,password});
+  if(error)return alert(error.message);
+  alert('Inscription envoyée. Vérifie ton e-mail si une confirmation est demandée.');
+  refreshUser();
+};
+
+window.login=async function(){
+  if(!supabase)return alert('Configure d’abord la clé publique.');
+  const {error}=await supabase.auth.signInWithPassword({
+    email:$('email').value.trim(),
+    password:$('password').value
+  });
+  if(error)return alert(error.message);
+  await refreshUser();
+  alert('Connexion réussie !');
+};
+
+window.logout=async function(){
+  if(!supabase)return;
+  const {error}=await supabase.auth.signOut();
+  if(error)return alert(error.message);
+  await refreshUser();
+};
+
+window.ask=function(){
+  const question=$('question').value.trim();
+  if(!question)return;
+  const chat=$('chat');
+  const user=document.createElement('div');
+  user.className='message';
+  user.textContent='Vous : '+question;
+  chat.appendChild(user);
+
+  const answer=document.createElement('div');
+  answer.className='message';
+  answer.textContent=getLocalAnswer(question);
+  chat.appendChild(answer);
+  $('question').value='';
+};
+
+function getLocalAnswer(q){
+  const text=q.toLowerCase();
+  if(text.includes('qui t')||text.includes('créé')||text.includes('créateur'))
+    return 'Je suis LA MAISON UNIVERS AI, un projet créé par Mathias Diarra au Mali.';
+  if(text.includes('bonjour')||text.includes('salut'))
+    return 'Bonjour ! Bienvenue dans LA MAISON UNIVERS AI. Comment puis-je t’aider ?';
+  if(text.includes('math'))
+    return 'Je peux t’aider à apprendre les mathématiques. Exemple : 2x + 4 = 10, donc 2x = 6 et x = 3.';
+  if(text.includes('jeu'))
+    return 'Pour créer un jeu, commence par choisir son idée, puis construis les règles et programme-le avec JavaScript.';
+  return 'Merci pour ta question ! Cet assistant fonctionne actuellement en mode démonstration locale. Le moteur IA en ligne sera connecté séparément.';
+}
+
+window.publish=async function(){
+  $('postStatus').textContent=
+    'La publication en base nécessite de vérifier le schéma de ton ancienne table.';
+  alert('Aucune donnée n’a été modifiée. Nous allons d’abord vérifier tes anciennes tables pour connecter les publications correctement.');
+};
+
+if(supabase){
+  setStatus('Supabase configuré');
+  refreshUser();
+  supabase.auth.onAuthStateChange(()=>refreshUser());
+}else{
+  setStatus('Ajoute ta clé publique Supabase');
+}
+</script>
+</body>
 </html>
