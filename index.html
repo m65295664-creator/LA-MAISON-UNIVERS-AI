@@ -2,680 +2,121 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07152f">
-<title>LA MAISON UNIVERS AI</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LA MAISON UNIVERS AI</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Bibliothèque officielle Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#07152f;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px 12px;background:#10264b}
-header h1{font-size:23px}
-nav{display:flex;overflow-x:auto;gap:5px;padding:10px;background:#0b1c38}
-button{background:#1677ed;color:white;border:0;border-radius:8px;padding:12px;margin:4px;cursor:pointer}
-button:disabled{opacity:.5}
-main{max-width:850px;margin:auto;padding:12px}
-.panel{background:#10264b;padding:16px;margin:12px 0;border-radius:12px}
-.hidden{display:none}
-input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #456080;border-radius:8px;background:#071b36;color:white}
-textarea{min-height:90px}
-h2{color:#65b4ff}
-.item{background:#18365e;padding:12px;margin:8px 0;border-radius:8px;overflow-wrap:anywhere}
-.success{color:#70e8a0}
-.error{color:#ff9999}
-small{color:#b8c9df}
-footer{text-align:center;padding:25px;color:#b8c9df}
-hr{border-color:#456080}
-</style>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      padding: 25px;
+      text-align: center;
+    }
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      max-width: 500px;
+      margin: 30px auto;
+    }
+    #status {
+      padding: 12px;
+      border-radius: 8px;
+      background: #eee;
+      overflow-wrap: anywhere;
+    }
+  </style>
 </head>
 
 <body>
+  <div class="panel">
+    <h1>🏠 LA MAISON UNIVERS AI</h1>
+    <p>Une maison pleine d'idées et de connaissances 🌍</p>
+    <p>Créateur : Mathias Diarra 🇲🇱</p>
 
-<header>
-<h1>🏠 LA MAISON UNIVERS AI</h1>
-<p>Une maison pleine d'idées et de connaissances 🌍</p>
-<strong>Créateur : Mathias Diarra 🇲🇱</strong>
-</header>
+    <h3>État de la connexion</h3>
+    <p id="status">Connexion à Supabase...</p>
+  </div>
 
-<nav>
-<button onclick="show('accueil')">Accueil</button>
-<button onclick="show('compte')">Mon compte</button>
-<button onclick="show('assistant')">Assistant IA</button>
-<button onclick="show('communaute')">Communauté</button>
-<button onclick="show('services')">Services</button>
-<button onclick="show('donnees')">Supabase</button>
-</nav>
+  <script>
+    // Configuration Supabase
+    const SUPABASE_URL =
+      "https://cewbsshgyaafoqmywbfd.supabase.co";
 
-<main>
+    const SUPABASE_KEY =
+      "sb_publishable_0C2634cGa6sr-jhaMNxqng_1-d09c3M";
 
-<section id="accueil" class="panel">
-<h2>Bienvenue dans la Maison 🌍</h2>
-<p>Découvre, apprends, pose tes questions et développe ton intelligence.</p>
-<p>Une plateforme créée au Mali pour le monde entier.</p>
-<button onclick="show('compte')">Créer mon compte</button>
-<button onclick="show('assistant')">Parler à l'assistant</button>
-<div id="status">Connexion à Supabase...</div>
-</section>
+    let supabaseClient = null;
 
-<section id="compte" class="panel hidden">
-<h2>👤 Mon compte</h2>
+    // Afficher le statut
+    function updateStatus(message, success) {
+      const element = document.getElementById("status");
 
-<div id="authArea">
-<h3>Créer un compte</h3>
-<input id="prenom" placeholder="Prénom" autocomplete="given-name">
-<input id="nom" placeholder="Nom" autocomplete="family-name">
-<input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email">
-<input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" autocomplete="new-password">
-<button id="signupButton" onclick="signup()">Créer mon compte</button>
+      if (!element) return;
 
-<hr>
-
-<h3>Se connecter</h3>
-<input id="loginEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
-<input id="loginPassword" type="password" placeholder="Mot de passe" autocomplete="current-password">
-<button id="loginButton" onclick="login()">Continuer avec mon compte</button>
-<button id="googleButton" onclick="googleLogin()">Continuer avec Google</button>
-</div>
-
-<div id="userArea" class="hidden">
-<h3>Mon espace personnel</h3>
-<div id="userInfo"></div>
-<button onclick="logout()">Se déconnecter</button>
-</div>
-
-<div id="authMessage"></div>
-</section>
-
-<section id="assistant" class="panel hidden">
-<h2>🤖 Assistant IA</h2>
-<textarea id="question" placeholder="Pose ta question à la Maison..."></textarea>
-<button id="askButton" onclick="askAI()">Envoyer ma question</button>
-<div id="answer" class="item"></div>
-</section>
-
-<section id="communaute" class="panel hidden">
-<h2>🌍 Communauté</h2>
-<textarea id="postText" placeholder="Partager une idée avec la communauté"></textarea>
-<button onclick="createPost()">Publier</button>
-<div id="posts"></div>
-</section>
-
-<section id="services" class="panel hidden">
-<h2>🌐 Services Univers</h2>
-<div id="servicesList"></div>
-</section>
-
-<section id="donnees" class="panel hidden">
-<h2>🗄️ Base Supabase</h2>
-<p>Vérification des tables accessibles avec les droits de ton compte.</p>
-<button onclick="loadTables()">Vérifier les tables</button>
-<div id="tableStatus"></div>
-</section>
-
-</main>
-
-<footer>
-LA MAISON UNIVERS AI<br>
-Créée par Mathias Diarra 🇲🇱<br>
-Une maison pour le monde entier 🌍
-</footer>
-
-<script>
-
-/* =====================================
-   CONFIGURATION SUPABASE
-===================================== */
-
-const SUPABASE_URL =
-"https://cewbsshgyaafoqmywbfd.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_0C2634cGa6sr-jhaMNxqng_1-d09c3M";
-
-let db = null;
-let supabaseReady = false;
-
-function initializeSupabase() {
-  if (!window.supabase || !window.supabase.createClient) {
-    throw new Error(
-      "La bibliothèque Supabase ne s'est pas chargée. Vérifie ta connexion Internet."
-    );
-  }
-
-  if (!SUPABASE_URL.startsWith("https://") || !SUPABASE_KEY) {
-    throw new Error("La configuration Supabase est incorrecte.");
-  }
-
-  db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY,
-    {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
-    }
-  );
-
-  supabaseReady = true;
-}
-
-function checkSupabase() {
-  if (!supabaseReady || !db) {
-    throw new Error("Supabase n'est pas initialisé.");
-  }
-}
-
-/* =====================================
-   TABLES
-===================================== */
-
-const TABLES = [
-  "profiles",
-  "posts",
-  "comments",
-  "likes",
-  "conversations",
-  "messages",
-  "notifications",
-  "calls",
-  "call_signals",
-  "creations",
-  "demandes_services",
-  "generated_images",
-  "generated_videos",
-  "historique_recherches",
-  "informations_publiques",
-  "fragments_connaissances",
-  "paiements",
-  "plans",
-  "services_univers",
-  "signalements",
-  "sources_connaissance",
-  "statistiques_intelligence",
-  "tests_intelligence",
-  "resultats_intelligence",
-  "fondateur_maison_univers",
-  "usages"
-];
-
-/* =====================================
-   NAVIGATION
-===================================== */
-
-function show(id) {
-  document.querySelectorAll("main section").forEach(section => {
-    section.classList.add("hidden");
-  });
-
-  document.getElementById(id).classList.remove("hidden");
-
-  if (id === "communaute") loadPosts();
-  if (id === "services") loadServices();
-  if (id === "donnees") loadTables();
-}
-
-/* =====================================
-   MESSAGES
-===================================== */
-
-function authMessage(message, type = "") {
-  const el = document.getElementById("authMessage");
-  el.textContent = message;
-  el.className = type;
-}
-
-function explainError(error) {
-  if (!error) return "Erreur inconnue.";
-
-  if (
-    error.message &&
-    error.message.toLowerCase().includes("failed to fetch")
-  ) {
-    return "Impossible de joindre Supabase. Vérifie ta connexion Internet, l'adresse du projet et la disponibilité de Supabase.";
-  }
-
-  return error.message || String(error);
-}
-
-/* =====================================
-   CRÉATION DE COMPTE
-===================================== */
-
-async function signup() {
-  try {
-    checkSupabase();
-
-    const first_name = document.getElementById("prenom").value.trim();
-    const last_name = document.getElementById("nom").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    if (!first_name || !last_name || !email || password.length < 6) {
-      return authMessage(
-        "Remplis tous les champs. Le mot de passe doit contenir au moins 6 caractères.",
-        "error"
-      );
+      element.textContent = message;
+      element.style.background = success ? "#d9f7df" : "#ffe0e0";
+      element.style.color = success ? "#176b2c" : "#a00000";
     }
 
-    document.getElementById("signupButton").disabled = true;
-    authMessage("Création du compte en cours...");
+    // Initialiser et tester Supabase
+    async function initializeSupabase() {
+      updateStatus("Connexion à Supabase...", false);
 
-    const { data, error } = await db.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          first_name,
-          last_name
+      try {
+        if (!window.supabase) {
+          throw new Error(
+            "La bibliothèque Supabase ne s'est pas chargée. Vérifie ta connexion Internet."
+          );
         }
-      }
-    });
 
-    if (error) throw error;
-
-    if (data.session) {
-      authMessage("Compte créé avec succès !", "success");
-      await updateSession();
-    } else {
-      authMessage(
-        "Inscription réussie ! Vérifie tes e-mails pour confirmer ton compte.",
-        "success"
-      );
-    }
-
-  } catch (error) {
-    authMessage("Erreur : " + explainError(error), "error");
-  } finally {
-    document.getElementById("signupButton").disabled = false;
-  }
-}
-
-/* =====================================
-   CONNEXION E-MAIL
-===================================== */
-
-async function login() {
-  try {
-    checkSupabase();
-
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    if (!email || !password) {
-      return authMessage("Entre ton adresse e-mail et ton mot de passe.", "error");
-    }
-
-    document.getElementById("loginButton").disabled = true;
-    authMessage("Connexion en cours...");
-
-    const { error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    authMessage("Connexion réussie !", "success");
-    await updateSession();
-
-  } catch (error) {
-    authMessage("Erreur : " + explainError(error), "error");
-  } finally {
-    document.getElementById("loginButton").disabled = false;
-  }
-}
-
-/* =====================================
-   CONNEXION GOOGLE
-===================================== */
-
-async function googleLogin() {
-  try {
-    checkSupabase();
-
-    document.getElementById("googleButton").disabled = true;
-    authMessage("Ouverture de Google...");
-
-    const { error } = await db.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin
-      }
-    });
-
-    if (error) throw error;
-
-  } catch (error) {
-    authMessage("Erreur Google : " + explainError(error), "error");
-    document.getElementById("googleButton").disabled = false;
-  }
-}
-
-/* =====================================
-   DÉCONNEXION
-===================================== */
-
-async function logout() {
-  try {
-    checkSupabase();
-
-    const { error } = await db.auth.signOut();
-
-    if (error) throw error;
-
-    authMessage("Déconnexion réussie.", "success");
-    await updateSession();
-
-  } catch (error) {
-    authMessage("Erreur : " + explainError(error), "error");
-  }
-}
-
-/* =====================================
-   ESPACE PERSONNEL
-===================================== */
-
-async function updateSession() {
-  try {
-    checkSupabase();
-
-    const { data, error } = await db.auth.getSession();
-
-    if (error) throw error;
-
-    const session = data.session;
-    const authArea = document.getElementById("authArea");
-    const userArea = document.getElementById("userArea");
-    const status = document.getElementById("status");
-
-    if (session) {
-      authArea.classList.add("hidden");
-      userArea.classList.remove("hidden");
-
-      const user = session.user;
-      const meta = user.user_metadata || {};
-
-      document.getElementById("userInfo").textContent =
-        (meta.first_name || "") + " " +
-        (meta.last_name || "") + " — " +
-        user.email;
-
-      status.textContent = "Connecté à Supabase ✓";
-      status.className = "success";
-
-    } else {
-      authArea.classList.remove("hidden");
-      userArea.classList.add("hidden");
-
-      status.textContent = "Tu n'es pas connecté.";
-      status.className = "";
-    }
-
-  } catch (error) {
-    document.getElementById("status").textContent =
-      "Erreur Supabase : " + explainError(error);
-    document.getElementById("status").className = "error";
-  }
-}
-
-/* =====================================
-   PUBLICATIONS
-===================================== */
-
-async function loadPosts() {
-  const area = document.getElementById("posts");
-  area.textContent = "Chargement...";
-
-  try {
-    checkSupabase();
-
-    const { data, error } = await db
-      .from("posts")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(30);
-
-    if (error) throw error;
-
-    area.innerHTML = "";
-
-    if (!data.length) {
-      area.textContent = "Aucune publication pour le moment.";
-      return;
-    }
-
-    data.forEach(post => {
-      const div = document.createElement("div");
-      div.className = "item";
-      div.textContent =
-        post.content || post.text || post.title || "Publication";
-      area.appendChild(div);
-    });
-
-  } catch (error) {
-    area.textContent = "Erreur : " + explainError(error);
-  }
-}
-
-async function createPost() {
-  try {
-    checkSupabase();
-
-    const { data: userData, error: userError } =
-      await db.auth.getUser();
-
-    if (userError) throw userError;
-
-    if (!userData.user) {
-      alert("Connecte-toi pour publier.");
-      return;
-    }
-
-    const content =
-      document.getElementById("postText").value.trim();
-
-    if (!content) return;
-
-    const { error } = await db.from("posts").insert({
-      user_id: userData.user.id,
-      content
-    });
-
-    if (error) throw error;
-
-    document.getElementById("postText").value = "";
-    alert("Publication enregistrée !");
-    await loadPosts();
-
-  } catch (error) {
-    alert("Publication impossible : " + explainError(error));
-  }
-}
-
-/* =====================================
-   SERVICES
-===================================== */
-
-async function loadServices() {
-  const area = document.getElementById("servicesList");
-  area.textContent = "Chargement des services...";
-
-  try {
-    checkSupabase();
-
-    const { data, error } = await db
-      .from("services_univers")
-      .select("*")
-      .limit(50);
-
-    if (error) throw error;
-
-    area.innerHTML = "";
-
-    if (!data.length) {
-      area.textContent = "Aucun service disponible.";
-      return;
-    }
-
-    data.forEach(service => {
-      const div = document.createElement("div");
-      div.className = "item";
-      div.textContent =
-        service.nom ||
-        service.name ||
-        service.titre ||
-        "Service Univers";
-
-      area.appendChild(div);
-    });
-
-  } catch (error) {
-    area.textContent = "Erreur : " + explainError(error);
-  }
-}
-
-/* =====================================
-   ASSISTANT IA
-===================================== */
-
-async function askAI() {
-  const question =
-    document.getElementById("question").value.trim();
-
-  const answer = document.getElementById("answer");
-
-  if (!question) {
-    answer.textContent = "Écris d'abord ta question.";
-    return;
-  }
-
-  const button = document.getElementById("askButton");
-  button.disabled = true;
-  answer.textContent = "La Maison réfléchit...";
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: question
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        data.error || "Erreur du serveur IA."
-      );
-    }
-
-    answer.textContent =
-      data.reply ||
-      data.message ||
-      "Aucune réponse reçue.";
-
-  } catch (error) {
-    answer.textContent =
-      "Assistant IA indisponible : " +
-      explainError(error) +
-      ". Vérifie que le serveur API est bien actif.";
-
-  } finally {
-    button.disabled = false;
-  }
-}
-
-/* =====================================
-   VÉRIFICATION DES TABLES
-===================================== */
-
-async function loadTables() {
-  const area = document.getElementById("tableStatus");
-  area.textContent = "Vérification en cours...";
-
-  try {
-    checkSupabase();
-
-    const results = await Promise.all(
-      TABLES.map(async table => {
-        try {
-          const { error } = await db
-            .from(table)
-            .select("*")
-            .limit(1);
-
-          return { table, error };
-
-        } catch (error) {
-          return { table, error };
+        if (!supabaseClient) {
+          supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+          );
         }
-      })
-    );
 
-    area.innerHTML = "";
+        // Vérifier l'accès à la base de données
+        const { data, error } = await supabaseClient
+          .from("profiles")
+          .select("id")
+          .limit(1);
 
-    results.forEach(result => {
-      const div = document.createElement("div");
-      div.className = "item";
+        if (error) {
+          throw new Error(
+            "Supabase répond, mais la lecture de profiles a échoué : " +
+            error.message
+          );
+        }
 
-      if (result.error) {
-        div.textContent =
-          "⚠️ " + result.table + " : " +
-          explainError(result.error);
-      } else {
-        div.textContent =
-          "✅ " + result.table +
-          " : lecture autorisée";
+        updateStatus("Connexion réussie à Supabase !", true);
+
+        console.log("Connexion Supabase réussie.");
+        console.log("Résultat du test :", data);
+
+        return supabaseClient;
+
+      } catch (error) {
+        console.error("Erreur Supabase :", error);
+
+        updateStatus(
+          "Échec de connexion : " + error.message,
+          false
+        );
+
+        return null;
       }
+    }
 
-      area.appendChild(div);
+    // Appel après le chargement complet de la page
+    window.addEventListener("load", function () {
+      initializeSupabase();
     });
-
-  } catch (error) {
-    area.textContent = "Erreur : " + explainError(error);
-  }
-}
-
-/* =====================================
-   DÉMARRAGE
-===================================== */
-
-async function start() {
-  const status = document.getElementById("status");
-
-  try {
-    initializeSupabase();
-
-    status.textContent = "Vérification de Supabase...";
-
-    await updateSession();
-
-    db.auth.onAuthStateChange(() => {
-      // Évite de bloquer le traitement interne de Supabase.
-      setTimeout(() => {
-        updateSession();
-      }, 0);
-    });
-
-  } catch (error) {
-    status.textContent =
-      "Connexion impossible : " + explainError(error);
-
-    status.className = "error";
-  }
-}
-
-start();
-
-</script>
+  </script>
 </body>
-   </html>
-   
+</html>
