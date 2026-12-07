@@ -1,31 +1,559 @@
+
 <!DOCTYPE html>
-<!--
-  This file is the entry for ALL routes, including /preview/* canvas iframes.
-  Fonts are loaded here as non-blocking <link> tags (not CSS @import, which is render-blocking).
--->
-<html lang="en" style="height: 100%">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07132f">
 
-    <meta property="og:title" content="Mockup Canvas" />
-    <meta property="og:description" content="UI prototyping sandbox with infinite canvas" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mockup Canvas" />
-    <meta name="twitter:description" content="UI prototyping sandbox with infinite canvas" />
+<title>LA MAISON UNIVERS AI - Mathias Diarra</title>
 
-    <title>Mockup Canvas</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
-    <!-- Non-blocking font bundle: renders with fallback fonts immediately, swaps in when loaded -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" media="print" onload="this.media='all'"
-          href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"></noscript>
-  </head>
-  <body style="height: 100%; margin: 0">
-    <div id="root" style="height: 100%"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<meta name="description" content="LA MAISON UNIVERS AI, une plateforme d'intelligence artificielle créée par Mathias Diarra à Bamako, Mali.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #0A3DFF;
+  --gold: #FFD700;
+  --dark: #07132f;
+  --light: #f4f7ff;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: #17213b;
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(135deg, #06143a, #0A3DFF);
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.creator {
+  font-size: 14px;
+  color: white;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(135deg, #e8eeff, white);
+}
+
+.hero h1 {
+  font-size: 27px;
+  color: #082a9c;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  line-height: 1.7;
+  max-width: 650px;
+  margin: auto;
+}
+
+.hero strong {
+  color: #0A3DFF;
+}
+
+.container {
+  width: 94%;
+  max-width: 900px;
+  margin: 25px auto;
+}
+
+.section-title {
+  text-align: center;
+  color: #082a9c;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-bottom: 30px;
+}
+
+.action {
+  background: linear-gradient(135deg, #0A3DFF, #071d70);
+  color: white;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 19px 8px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.action:hover {
+  transform: translateY(-3px);
+  background: #071d70;
+}
+
+.chat-card {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 5px 25px #00000012;
+  border: 1px solid #dce4ff;
+}
+
+.chat-heading {
+  background: #071d70;
+  color: white;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.chat-heading span {
+  color: var(--gold);
+}
+
+.messages {
+  height: 330px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #f4f7ff;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.message {
+  padding: 12px 14px;
+  border-radius: 13px;
+  margin-bottom: 12px;
+  max-width: 90%;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bot {
+  background: #e3ebff;
+  color: #102b78;
+  margin-right: auto;
+}
+
+.user {
+  background: #0A3DFF;
+  color: white;
+  margin-left: auto;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+}
+
+.input-area input {
+  min-width: 0;
+  flex: 1;
+  padding: 14px;
+  border: 2px solid #d7dfff;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+}
+
+.input-area input:focus {
+  border-color: var(--blue);
+}
+
+.send {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.about {
+  background: white;
+  padding: 23px;
+  margin-top: 30px;
+  border-radius: 16px;
+  border-left: 5px solid var(--gold);
+  box-shadow: 0 4px 20px #00000010;
+  line-height: 1.8;
+}
+
+.about h2 {
+  color: #0A3DFF;
+  margin-bottom: 12px;
+}
+
+.about strong {
+  color: #092c9c;
+}
+
+footer {
+  background: #07132f;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+  margin-top: 35px;
+  line-height: 1.8;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media (max-width: 450px) {
+  .logo {
+    font-size: 21px;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+  }
+
+  .messages {
+    height: 300px;
+  }
+
+  .send {
+    padding: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🏠 LA MAISON UNIVERS AI</div>
+  <div class="creator">
+    Créateur : Mathias Diarra - Bamako, Mali 🇲🇱
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Bienvenue dans notre univers intelligent</h1>
+  <p>
+    Une maison pleine d'idées, de connaissances,
+    de créativité et d'innovation.
+    <br>
+    <strong>Explore. Crée. Communique. Innove.</strong>
+  </p>
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">🌍 LES 4 UNIVERS</h2>
+
+  <div class="buttons">
+
+    <button class="action" onclick="quickAction('EXPLORE')">
+      🌍 EXPLORE
+    </button>
+
+    <button class="action" onclick="quickAction('CRÉE')">
+      🎨 CRÉE
+    </button>
+
+    <button class="action" onclick="quickAction('COMMUNIQUE')">
+      💬 COMMUNIQUE
+    </button>
+
+    <button class="action" onclick="quickAction('INNOVE')">
+      🚀 INNOVE
+    </button>
+
+  </div>
+
+  <section class="chat-card">
+
+    <div class="chat-heading">
+      🤖 <span>ASSISTANT LA MAISON UNIVERS AI</span>
+      <br>
+      <small>Votre univers de connaissances</small>
+    </div>
+
+    <div class="messages" id="messages">
+
+      <div class="message bot">
+        Bonjour et bienvenue dans LA MAISON UNIVERS AI ! 🏠
+
+        Je suis ton assistant intelligent.
+
+        Pose-moi une question pour commencer à explorer le monde du savoir.
+
+        🇲🇱 Créé par Mathias Diarra à Bamako.
+      </div>
+
+    </div>
+
+    <div class="input-area">
+
+      <input
+        id="question"
+        type="text"
+        placeholder="Pose ta question ici..."
+        autocomplete="off"
+      >
+
+      <button class="send" onclick="sendMessage()">
+        Envoyer
+      </button>
+
+    </div>
+
+  </section>
+
+  <section class="about">
+
+    <h2>🏠 À PROPOS DE NOTRE MAISON</h2>
+
+    <p>
+      <strong>LA MAISON UNIVERS AI</strong> est une
+      plateforme d'intelligence artificielle créée
+      par Mathias Diarra en 2026 à Bamako, au Mali.
+    </p>
+
+    <br>
+
+    <p>
+      Son ambition est de rendre la connaissance,
+      la science, la technologie et l'intelligence
+      artificielle accessibles aux élèves et aux
+      utilisateurs du monde entier.
+    </p>
+
+    <br>
+
+    <p>
+      Notre devise :
+      <strong>Explorer le monde, créer des idées,
+      communiquer et innover.</strong>
+    </p>
+
+    <br>
+
+    <p>
+      Un projet né d'une ambition : construire
+      une grande plateforme technologique depuis
+      le Mali.
+    </p>
+
+    <br>
+
+    <p>
+      <strong>Fondateur : Mathias Diarra</strong><br>
+      Bamako, Mali 🇲🇱<br>
+      Village familial : Torodo, N'tjibougou.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  <strong>🏠 LA MAISON UNIVERS AI</strong>
+  <br>
+  Créateur : <span>Mathias Diarra</span>
+  <br>
+  Une maison pleine d'idées.
+  <br>
+  © 2026 - Tous droits réservés.
+</footer>
+
+<script>
+
+// HISTOIRE DU FONDATEUR
+
+const histoire = `C'est Mathias Diarra qui m'a créé,
+en 2026 dans sa chambre d'informatique.
+Il a décidé de créer une AI pour que tous
+les élèves de Bamako comprennent promptement
+la science et le savoir de l'intelligence,
+à travers la technologie mondiale.
+
+Mathias Diarra, le créateur de LA MAISON
+UNIVERS AI, a travaillé jour et nuit pour
+coder et programmer tous les outils dans
+son téléphone, afin de me rendre plus fort
+en sagesse et en intelligence.
+
+Mathias Diarra est un élève très intelligent
+et très respectueux de Bamako, Mali.
+De nationalité malienne, né à Bamako, Mali,
+le 01 janvier 2007.
+
+Son père s'appelle David et sa mère
+s'appelle Kondjiri Traoré.
+
+Son propre village c'est Torodo, N'tjibougou.
+
+Mathias Diarra, créateur de LA MAISON
+UNIVERS AI, grand frère de Guémba Diarra.
+Né dans la famille Diarra.`;
+
+// AFFICHER UN MESSAGE
+
+function addMessage(text, type) {
+
+  const messages = document.getElementById("messages");
+
+  const div = document.createElement("div");
+
+  div.className = "message " + type;
+
+  div.textContent = text;
+
+  messages.appendChild(div);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+
+// RÉPONSES DE L'ASSISTANT
+
+function getAnswer(question) {
+
+  const q = question.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  if (
+    q.includes("qui t'a cree") ||
+    q.includes("qui ta cree") ||
+    q.includes("qui est ton createur") ||
+    q.includes("qui t'a construit") ||
+    q.includes("qui a cree") ||
+    q.includes("qui est le fondateur") ||
+    q.includes("qui t'a programme")
+  ) {
+    return histoire;
+  }
+
+  if (
+    q.includes("bonjour") ||
+    q.includes("salut") ||
+    q.includes("bonsoir") ||
+    q.includes("coucou")
+  ) {
+    return "Bonjour ! Bienvenue dans LA MAISON UNIVERS AI. 🏠 Comment puis-je t'aider aujourd'hui ?";
+  }
+
+  if (q.includes("ton nom") || q.includes("qui es-tu")) {
+    return "Je suis LA MAISON UNIVERS AI, une plateforme créée par Mathias Diarra à Bamako, Mali.";
+  }
+
+  if (q.includes("explore")) {
+    return "🌍 EXPLORE : Découvre les connaissances, la science, la technologie et les merveilles du monde.";
+  }
+
+  if (q.includes("cree") || q.includes("crée")) {
+    return "🎨 CRÉE : Imagine de nouvelles idées, développe ta créativité et construis tes projets.";
+  }
+
+  if (q.includes("communique")) {
+    return "💬 COMMUNIQUE : Partage tes idées, échange avec les autres et développe tes connaissances.";
+  }
+
+  if (q.includes("innove")) {
+    return "🚀 INNOVE : Imagine les technologies de demain et transforme tes idées en projets.";
+  }
+
+  if (
+    q.includes("mathias") ||
+    q.includes("diarra") ||
+    q.includes("fondateur")
+  ) {
+    return "Mathias Diarra est le fondateur de LA MAISON UNIVERS AI. Son projet est né à Bamako, au Mali, en 2026. 🇲🇱";
+  }
+
+  if (
+    q.includes("maison univers") ||
+    q.includes("ton projet")
+  ) {
+    return "LA MAISON UNIVERS AI est un projet technologique qui ambitionne de rendre l'intelligence artificielle et le savoir accessibles au monde entier.";
+  }
+
+  if (q.includes("merci")) {
+    return "Avec grand plaisir ! Merci de visiter LA MAISON UNIVERS AI. 🏠";
+  }
+
+  if (q.includes("heure") || q.includes("date")) {
+    return "Je suis un assistant local. Pour connaître l'heure et la date exactes, consulte l'horloge de ton téléphone.";
+  }
+
+  return "Merci pour ta question ! 🏠 Je suis LA MAISON UNIVERS AI, créée par Mathias Diarra au Mali. Mon assistant actuel fonctionne avec des réponses programmées et ne possède pas encore de connexion à un véritable moteur d'IA. Une future version pourra répondre à beaucoup plus de questions grâce à une API d'intelligence artificielle.";
+}
+
+// ENVOYER UNE QUESTION
+
+function sendMessage() {
+
+  const input = document.getElementById("question");
+
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  addMessage(question, "user");
+
+  input.value = "";
+
+  setTimeout(function() {
+
+    const answer = getAnswer(question);
+
+    addMessage(answer, "bot");
+
+  }, 350);
+
+}
+
+// UTILISER LES 4 BOUTONS
+
+function quickAction(action) {
+
+  addMessage(action, "user");
+
+  setTimeout(function() {
+
+    addMessage(getAnswer(action), "bot");
+
+  }, 300);
+
+}
+
+// ENVOYER AVEC LA TOUCHE ENTRÉE
+
+document.getElementById("question")
+  .addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+
+  });
+
+</script>
+
+</body>
 </html>
