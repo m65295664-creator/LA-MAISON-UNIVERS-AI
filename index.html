@@ -11,178 +11,162 @@
 :root {
   --blue: #0A3DFF;
   --gold: #FFD700;
-  --dark: #07152f;
-  --white: #ffffff;
-  --bg: #f1f5ff;
+  --dark: #07132f;
+  --light: #f3f6ff;
 }
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: var(--bg);
+  background: var(--light);
   color: var(--dark);
 }
-
 header {
-  background: linear-gradient(135deg, #0A3DFF, #061c86);
+  background: linear-gradient(135deg, #071b70, #0A3DFF);
   color: white;
+  padding: 30px 16px;
   text-align: center;
-  padding: 25px 12px;
   border-bottom: 5px solid var(--gold);
 }
-
-header h1 {
-  font-size: 25px;
-  margin: 5px;
+.logo {
+  font-size: 43px;
+  margin-bottom: 8px;
 }
-
-header p { margin: 8px 0 0; }
-
-.gold { color: var(--gold); }
-
-.container {
-  width: 100%;
-  max-width: 850px;
+h1 { margin: 8px 0; font-size: 25px; }
+header p { margin: 8px 0; }
+.creator { color: var(--gold); font-weight: bold; }
+nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
   padding: 15px;
+  max-width: 700px;
   margin: auto;
 }
-
-.card {
-  background: white;
-  border-radius: 16px;
-  padding: 17px;
-  margin: 15px 0;
-  box-shadow: 0 4px 15px #001b5515;
-  border: 1px solid #dce5ff;
-}
-
-h2 {
-  color: var(--blue);
-  margin-top: 0;
-  font-size: 20px;
-}
-
-button {
+nav button {
+  border: 0;
+  border-radius: 12px;
   background: var(--blue);
   color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 15px;
   font-weight: bold;
+  padding: 15px 8px;
+  font-size: 14px;
   cursor: pointer;
+  border-bottom: 4px solid var(--gold);
 }
-
-button:active { transform: scale(.97); }
-
-.gold-button {
-  background: var(--gold);
-  color: #142044;
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 12px;
 }
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #bdcafa;
-  border-radius: 10px;
-  font-size: 16px;
-  margin: 6px 0;
+.panel {
   background: white;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 14px 0;
+  box-shadow: 0 3px 15px #001c6015;
 }
-
-.chat-box {
-  height: 330px;
-  overflow-y: auto;
-  background: #f4f7ff;
-  border: 1px solid #dce5ff;
+h2 { color: var(--blue); margin-top: 0; }
+h3 { color: #1639a6; }
+.chat {
+  border: 2px solid #dce4ff;
   border-radius: 12px;
   padding: 12px;
-  margin-bottom: 10px;
+  background: #f8faff;
 }
-
-.message {
-  padding: 11px;
-  margin: 9px 0;
-  border-radius: 12px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.user {
-  background: #dce6ff;
-  margin-left: 15%;
-  text-align: right;
-}
-
-.bot {
-  background: white;
-  border: 1px solid #e1e7f5;
-  margin-right: 8%;
-}
-
-.chat-input {
+.messages {
+  height: 310px;
+  overflow-y: auto;
+  padding: 8px;
   display: flex;
-  gap: 7px;
+  flex-direction: column;
+  gap: 10px;
 }
-
-.chat-input input { flex: 1; min-width: 0; }
-
-.quick-buttons {
+.message {
+  padding: 11px 13px;
+  border-radius: 12px;
+  max-width: 92%;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.bot {
+  background: #e7edff;
+  align-self: flex-start;
+}
+.user {
+  background: var(--blue);
+  color: white;
+  align-self: flex-end;
+}
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #b9c7ed;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.send {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-weight: bold;
+}
+.quick {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 10px;
-}
-
-.quick-buttons button {
-  font-size: 13px;
-  padding: 9px 12px;
-}
-
-.result {
-  background: #fff8cf;
-  border: 1px solid var(--gold);
-  padding: 13px;
-  border-radius: 10px;
   margin-top: 12px;
-  font-weight: bold;
 }
-
-.lesson {
-  line-height: 1.7;
-  background: #f4f7ff;
-  padding: 14px;
-  border-radius: 12px;
+.quick button, .action {
+  background: #fff3b0;
+  border: 1px solid #e5c400;
+  border-radius: 20px;
+  padding: 9px 12px;
+  color: #302600;
+  cursor: pointer;
 }
-
-.calc-grid {
+.universe {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
-
-.calc-grid button {
-  font-size: 18px;
-  padding: 15px 5px;
+.universe button {
+  padding: 17px 8px;
+  background: #edf1ff;
+  border: 1px solid #cbd7ff;
+  border-radius: 12px;
+  color: #1237a5;
+  font-weight: bold;
+  cursor: pointer;
 }
-
-.calc-grid .gold-button { background: var(--gold); }
-
+.info {
+  background: #fff9d9;
+  border-left: 5px solid var(--gold);
+  padding: 13px;
+  border-radius: 8px;
+  line-height: 1.6;
+}
 footer {
-  background: #07152f;
-  color: white;
   text-align: center;
-  padding: 22px 12px;
+  padding: 25px 12px;
+  background: #071b70;
+  color: white;
   margin-top: 25px;
-  border-top: 4px solid var(--gold);
-  line-height: 1.7;
 }
-
-@media(max-width: 420px) {
-  header h1 { font-size: 21px; }
-  .card { padding: 13px; }
-  .chat-box { height: 310px; }
+footer strong { color: var(--gold); }
+button:active { transform: scale(.98); }
+@media(max-width:400px) {
+  h1 { font-size: 21px; }
+  .messages { height: 280px; }
 }
 </style>
 </head>
@@ -190,499 +174,282 @@ footer {
 <body>
 
 <header>
-  <h1>🏠 LA MAISON <span class="gold">UNIVERS AI</span></h1>
-  <p>Une maison pleine d'idées et de connaissances</p>
-  <p class="gold">L'intelligence au service de tous 🌍</p>
+  <div class="logo">🏠🌍</div>
+  <h1>LA MAISON UNIVERS AI</h1>
+  <p>UNE MAISON PLEINE D'IDÉES ET DE CONNAISSANCES</p>
+  <p class="creator">Créateur : Mathias Diarra 🇲🇱</p>
+  <p>Bamako, Mali</p>
 </header>
 
-<main class="container">
+<nav>
+  <button onclick="showSection('explore')">🌍 EXPLORE</button>
+  <button onclick="showSection('create')">🎨 CRÉE</button>
+  <button onclick="showSection('communicate')">💬 COMMUNIQUE</button>
+  <button onclick="showSection('innovate')">💡 INNOVE</button>
+</nav>
 
-  <!-- ACCUEIL -->
-  <section class="card">
-    <h2>🌍 Bienvenue dans la Maison</h2>
-    <p>
-      Découvre, apprends, pose tes questions et développe
-      ton intelligence avec LA MAISON UNIVERS AI.
-    </p>
-    <p><strong>Créateur : Mathias Diarra 🇲🇱</strong></p>
-  </section>
+<main>
 
-  <!-- CHAT -->
-  <section class="card" id="assistant">
-    <h2>🤖 Assistant intelligent</h2>
-    <p>Pose une question ou demande une leçon de 9ème année.</p>
+<section class="panel" id="explore">
+  <h2>🌍 EXPLORE</h2>
+  <p>Découvre le monde des connaissances et développe ton intelligence.</p>
+  <div class="info">
+    Apprends les mathématiques, les sciences, la technologie,
+    l'informatique et beaucoup d'autres domaines.
+  </div>
+</section>
 
-    <div class="chat-box" id="chatBox" aria-live="polite">
+<section class="panel" id="create">
+  <h2>🎨 CRÉE</h2>
+  <p>Donne vie à tes idées : invente des jeux, écris des histoires,
+  imagine des projets et construis tes créations.</p>
+  <button class="action" onclick="ask('Comment créer un jeu ?')">
+    🎮 Apprendre à créer un jeu
+  </button>
+</section>
+
+<section class="panel" id="communicate">
+  <h2>💬 COMMUNIQUE</h2>
+  <p>Exprime tes idées, pose des questions et apprends à expliquer
+  ce que tu découvres.</p>
+</section>
+
+<section class="panel" id="innovate">
+  <h2>💡 INNOVE</h2>
+  <p>Imagine les technologies de demain et développe des solutions
+  utiles pour ta communauté et le monde.</p>
+</section>
+
+<section class="panel">
+  <h2>🏠 Les univers de la Maison</h2>
+  <div class="universe">
+    <button onclick="ask('Maths')">📐 Mathématiques</button>
+    <button onclick="ask('Science')">🔬 Sciences</button>
+    <button onclick="ask('Comment créer un jeu ?')">🎮 Création de jeux</button>
+    <button onclick="ask('Informatique')">💻 Informatique</button>
+  </div>
+</section>
+
+<section class="panel" id="assistant">
+  <h2>🤖 ASSISTANT LA MAISON UNIVERS AI</h2>
+  <p>Pose tes questions à l'assistant local de la Maison.</p>
+
+  <div class="chat">
+    <div class="messages" id="messages" aria-live="polite">
       <div class="message bot">
-        Bonjour ! 👋 Je suis l'assistant de LA MAISON UNIVERS AI.
-        Je peux t'aider en mathématiques, sciences, français,
-        histoire et connaissances sur le Mali.
-        <br><br>Que veux-tu apprendre aujourd'hui ?
+        Bonjour et bienvenue dans LA MAISON UNIVERS AI ! 👋
+        Je suis ton assistant local. Pose-moi une question sur
+        Mathias Diarra, les maths, les sciences ou la création de jeux.
       </div>
     </div>
 
-    <div class="chat-input">
+    <div class="input-row">
       <input id="question" type="text"
         placeholder="Écris ta question ici..."
         onkeydown="if(event.key==='Enter') sendMessage()">
-      <button onclick="sendMessage()">Envoyer ➤</button>
+      <button class="send" onclick="sendMessage()">Envoyer</button>
     </div>
 
-    <div class="quick-buttons">
-      <button onclick="ask('Maths')">📐 Maths</button>
-      <button onclick="ask('Science')">🔬 Science</button>
-      <button onclick="ask('Français')">📚 Français</button>
-      <button onclick="ask('Histoire')">📜 Histoire</button>
-      <button onclick="ask('Mali')">🇲🇱 Mali</button>
-      <button onclick="ask('Bamako')">🏙️ Bamako</button>
-      <button class="gold-button" onclick="ask('Qui t’a créé ?')">
-        Qui t'a créé ?
-      </button>
+    <div class="quick">
+      <button onclick="ask('Bonjour')">Bonjour</button>
+      <button onclick="ask('Qui t'a créé ?')">Qui t'a créé ?</button>
+      <button onclick="ask('Comment créer un jeu ?')">Créer un jeu</button>
+      <button onclick="ask('Maths')">Maths</button>
+      <button onclick="ask('Science')">Science</button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- LEÇON DU JOUR -->
-  <section class="card">
-    <h2>📖 Leçon du jour</h2>
-    <p>Une nouvelle leçon scientifique est sélectionnée chaque jour.</p>
-    <button class="gold-button" onclick="showDailyLesson()">
-      🌟 Découvrir ma leçon du jour
-    </button>
-    <div id="dailyLesson" class="lesson" style="margin-top:12px">
-      Appuie sur le bouton pour découvrir ta leçon.
-    </div>
-  </section>
-
-  <!-- CALCULATRICE -->
-  <section class="card">
-    <h2>🧮 Calculatrice de la Maison</h2>
-    <p>Entre deux nombres et choisis ton opération.</p>
-
-    <label for="number1">Premier nombre</label>
-    <input id="number1" type="number" step="any" placeholder="Exemple : 25">
-
-    <label for="number2">Deuxième nombre</label>
-    <input id="number2" type="number" step="any" placeholder="Exemple : 5">
-
-    <div class="calc-grid">
-      <button onclick="calculate('+')">+</button>
-      <button onclick="calculate('-')">−</button>
-      <button onclick="calculate('*')">×</button>
-      <button onclick="calculate('/')">÷</button>
-    </div>
-
-    <div id="calcResult" class="result" aria-live="polite">
-      Résultat : en attente d'un calcul.
-    </div>
-  </section>
-
-  <!-- HISTOIRE DU FONDATEUR -->
-  <section class="card">
-    <h2>👑 L'histoire du fondateur</h2>
-    <p>
-      Je suis <strong>Mathias Diarra</strong>, fondateur de
-      LA MAISON UNIVERS AI, une plateforme créée en 2026 à Bamako,
-      au Mali.
-    </p>
-    <p>
-      Mon père est David Diarra et ma mère est Kondjiri Traoré.
-      Mon village est Torodo N'tjibougou.
-    </p>
-    <p>
-      Je suis le grand frère de Guémba Diarra.
-      Je fais partie de la famille Diarra.
-    </p>
-    <p>
-      Mon ambition est de construire une plateforme d'intelligence
-      artificielle utile aux élèves, aux familles et au monde entier.
-    </p>
-    <p><strong>Mathias Diarra — Fondateur de LA MAISON UNIVERS AI 🇲🇱</strong></p>
-  </section>
+<section class="panel">
+  <h2>👨‍💻 À propos du créateur</h2>
+  <p><strong>Mathias Diarra</strong>, créateur de LA MAISON UNIVERS AI,
+  à Bamako, Mali.</p>
+  <p>Ce projet a pour ambition de rendre le savoir, la science
+  et la technologie plus accessibles aux élèves et aux personnes
+  qui souhaitent apprendre.</p>
+</section>
 
 </main>
 
 <footer>
-  <strong>LA MAISON UNIVERS AI</strong><br>
-  Créée par Mathias Diarra au Mali 🇲🇱<br>
-  <span class="gold">Une maison pleine d'idées.</span><br>
-  © 2026 — Tous droits réservés.
+  🏠 <strong>LA MAISON UNIVERS AI</strong>
+  <p>Créé par Mathias Diarra 🇲🇱</p>
+  <p>Le savoir et l'intelligence au service de tous.</p>
 </footer>
 
 <script>
 "use strict";
 
-// ======================================
-// 1. HISTOIRE DU FONDATEUR
-// ======================================
+const messages = document.getElementById("messages");
+const questionInput = document.getElementById("question");
 
-const founderStory = `
-Je suis Mathias Diarra, le fondateur de LA MAISON UNIVERS AI.
-J'ai créé cette plateforme en 2026 à Bamako, au Mali.
+const creatorAnswer = `C'est Mathias Diarra qui m'a créé, en 2026 dans sa chambre d'informatique. Il a décidé de créer une AI pour que tous les élèves de Bamako comprennent promptement la science et le savoir de l'intelligence, à travers la technologie mondiale. Mathias Diarra, le créateur de LA MAISON UNIVERS AI, a travaillé jour et nuit pour coder et programmer tous les outils dans son téléphone, afin de me rendre plus fort en sagesse et en intelligence. Mathias Diarra est un élève très intelligent et très respectueux de Bamako, Mali. De nationalité malienne, né à Bamako, Mali, le 01 janvier 2007. Son père s'appelle David et sa mère s'appelle Kondjiri Traoré. Son propre village c'est Torodo, N'tjibougou. Mathias Diarra, créateur de LA MAISON UNIVERS AI, grand frère de Guémba Diarra. Né dans la famille Diarra.`;
 
-Mon père est David Diarra.
-Ma mère est Kondjiri Traoré.
-Mon village est Torodo N'tjibougou.
-Je suis le grand frère de Guémba Diarra.
-Je fais partie de la famille Diarra.
+const gameAnswer = `🎮 COMMENT CRÉER UN JEU ?
 
-Mon ambition est de construire une grande plateforme
-d'intelligence artificielle pour aider les élèves,
-les familles et les personnes du monde entier.
+Voici 5 étapes simples :
 
-LA MAISON UNIVERS AI a été créée par Mathias Diarra au Mali.
-`;
+1. Choisir une idée : imagine le jeu que tu veux créer.
+2. Dessiner le personnage : crée ton héros et son apparence.
+3. Écrire les règles : explique comment gagner et perdre.
+4. Coder avec HTML : programme ton jeu avec du code.
+5. Tester et partager : vérifie que tout fonctionne et présente ton jeu.
 
-// ======================================
-// 2. LEÇONS ÉDUCATIVES
-// ======================================
+💡 EXEMPLE : LE JEU DE DEVINETTE
 
-const lessons = {
+L'ordinateur choisit un nombre entre 1 et 10.
+Le joueur doit deviner ce nombre.
+Si le nombre proposé est trop petit, le jeu dit « Plus grand ! ».
+S'il est trop grand, le jeu dit « Plus petit ! ».
+Quand le joueur trouve, il gagne !
 
-maths: `
-<strong>📐 MATHÉMATIQUES — Niveau 9ème année</strong>
-<br><br>
-<strong>Leçon : Les nombres relatifs</strong>
-<br>
-Un nombre relatif peut être positif ou négatif.
-<br><br>
-Exemples : +5, -3, +12 et -8.
-<br><br>
-<strong>Règles :</strong>
-<br>
-• Positif + positif : on additionne.
-<br>
-• Négatif + négatif : on additionne et on garde le signe -.
-<br>
-• Pour multiplier deux nombres de même signe, le résultat est positif.
-<br>
-• Pour multiplier deux nombres de signes différents, le résultat est négatif.
-<br><br>
-<strong>Exercice :</strong> Calcule (-4) × (+3).
-<br>
-<strong>Réponse :</strong> -12.
-`,
+Tu peux commencer avec un petit jeu avant de créer un grand projet.`;
 
-science: `
-<strong>🔬 SCIENCES — Niveau 9ème année</strong>
-<br><br>
-<strong>Leçon : La cellule</strong>
-<br>
-La cellule est l'unité de base des êtres vivants.
-Tous les êtres vivants sont constitués d'une ou plusieurs cellules.
-<br><br>
-<strong>Les principales parties :</strong>
-<br>
-• La membrane : elle entoure la cellule.
-<br>
-• Le cytoplasme : il contient les éléments de la cellule.
-<br>
-• Le noyau : il contient l'information génétique chez les cellules qui en possèdent un.
-<br><br>
-<strong>À retenir :</strong> Les cellules végétales possèdent notamment une paroi et des chloroplastes.
-`,
+const mathsAnswer = `📐 PETITE LEÇON DE MATHÉMATIQUES — 9ème ANNÉE
 
-francais: `
-<strong>📚 FRANÇAIS — Niveau 9ème année</strong>
-<br><br>
-<strong>Leçon : Le sujet et le verbe</strong>
-<br>
-Le sujet indique de qui ou de quoi on parle.
-Le verbe exprime une action ou un état.
-<br><br>
-Exemple : Mathias étudie ses leçons.
-<br>
-Sujet : Mathias.
-<br>
-Verbe : étudie.
-<br><br>
-<strong>Exercice :</strong> Dans « Les élèves apprennent », quel est le sujet ?
-<br>
-<strong>Réponse :</strong> Les élèves.
-`,
+Sujet : Les équations du premier degré.
 
-histoire: `
-<strong>📜 HISTOIRE — Niveau 9ème année</strong>
-<br><br>
-<strong>Leçon : Les grands empires du Mali</strong>
-<br>
-L'histoire du Mali est marquée par de grands empires africains.
-<br><br>
-• L'empire du Ghana a précédé l'empire du Mali.
-<br>
-• L'empire du Mali s'est développé sous Soundiata Keïta.
-<br>
-• L'empire Songhaï a ensuite occupé une place importante en Afrique de l'Ouest.
-<br><br>
-<strong>À retenir :</strong> Ces empires ont contribué au commerce, à la culture et à l'histoire de l'Afrique de l'Ouest.
-`,
+Une équation est une égalité qui contient une inconnue.
 
-mali: `
-<strong>🇲🇱 CONNAISSANCES SUR LE MALI</strong>
-<br><br>
-Le Mali est un pays d'Afrique de l'Ouest.
-<br><br>
-<strong>Quelques informations :</strong>
-<br>
-• Capitale : Bamako.
-<br>
-• Langue officielle : le bambara et plusieurs autres langues nationales sont largement parlés ; le français est une langue de travail.
-<br>
-• Monnaie : franc CFA (XOF).
-<br>
-• Le fleuve Niger traverse le pays.
-<br><br>
-Le Mali possède une histoire riche, notamment celle des empires du Ghana, du Mali et Songhaï.
-`,
+Exemple :
+2x + 4 = 12
 
-bamako: `
-<strong>🏙️ BAMAKO — La capitale du Mali</strong>
-<br><br>
-Bamako est la capitale du Mali.
-Elle est située sur les rives du fleuve Niger.
-<br><br>
-Bamako est un centre important pour :
-<br>
-• L'administration.
-<br>
-• Le commerce.
-<br>
-• L'éducation.
-<br>
-• La culture.
-<br><br>
-<strong>À retenir :</strong> Bamako est l'une des villes les plus importantes d'Afrique de l'Ouest.
-`
-};
+Étape 1 : Soustraire 4 des deux côtés.
+2x = 12 - 4
+2x = 8
 
-// ======================================
-// 3. CHAT INTELLIGENT
-// ======================================
+Étape 2 : Diviser par 2.
+x = 8 ÷ 2
+x = 4
 
-function addMessage(content, type) {
-  const box = document.getElementById("chatBox");
-  const message = document.createElement("div");
-  message.className = "message " + type;
+✅ Réponse : x = 4.
 
-  if (type === "bot") {
-    message.innerHTML = content;
-  } else {
-    message.textContent = content;
-  }
+À toi de jouer :
+3x + 2 = 14
+Quelle est la valeur de x ?`;
 
-  box.appendChild(message);
-  box.scrollTop = box.scrollHeight;
-}
+const scienceAnswer = `🔬 PETITE LEÇON DE SCIENCES
 
-function ask(text) {
-  document.getElementById("question").value = text;
-  sendMessage();
-}
+Sujet : La photosynthèse.
+
+La photosynthèse est le processus par lequel les plantes vertes fabriquent leur nourriture.
+
+Pour cela, elles utilisent :
+1. La lumière du soleil.
+2. L'eau absorbée par les racines.
+3. Le dioxyde de carbone de l'air.
+
+La plante fabrique alors des sucres et libère de l'oxygène.
+
+🌱 À retenir : les plantes contribuent à renouveler l'oxygène
+de notre environnement.`;
 
 function normalize(text) {
-  return text
-    .toLowerCase()
+  return text.toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[’']/g, " ")
+    .replace(/[?!.,;:]/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
 function getAnswer(question) {
   const q = normalize(question);
 
-  // Histoire du créateur : priorité absolue
-  if (
-    q.includes("qui ta cree") ||
-    q.includes("qui t a cree") ||
-    q.includes("qui est ton createur") ||
-    q.includes("qui a cree cette ia") ||
-    q.includes("qui a cree la maison") ||
-    q.includes("qui est ton fondateur") ||
-    q.includes("ton histoire") ||
-    q.includes("qui es tu")
-  ) {
-    return "<strong>👑 Voici mon histoire :</strong><br><br>" +
-      founderStory.replace(/\n/g, "<br>");
+  if (!q) {
+    return "Écris une question pour commencer. 😊";
   }
 
   if (
-    q.includes("bonjour") || q.includes("salut") ||
-    q.includes("bonsoir") || q === "hello"
+    q.includes("qui t a cree") ||
+    q.includes("qui ta cree") ||
+    q.includes("ton createur") ||
+    q.includes("qui est ton createur")
   ) {
-    return "Bonjour ! 👋 Bienvenue dans LA MAISON UNIVERS AI. " +
-      "Je suis heureux de t'aider à apprendre. Quelle matière souhaites-tu étudier ?";
+    return creatorAnswer;
+  }
+
+  if (
+    q.includes("comment creer un jeu") ||
+    q.includes("comment creer un jeux") ||
+    q.includes("creer un jeu") ||
+    q.includes("creer un jeux")
+  ) {
+    return gameAnswer;
+  }
+
+  if (
+    q === "maths" ||
+    q.includes("mathematique") ||
+    q.includes("equation")
+  ) {
+    return mathsAnswer;
+  }
+
+  if (
+    q === "science" ||
+    q.includes("sciences") ||
+    q.includes("photosynthese")
+  ) {
+    return scienceAnswer;
+  }
+
+  if (
+    q === "bonjour" ||
+    q.startsWith("bonjour ") ||
+    q === "salut" ||
+    q === "bonsoir" ||
+    q === "coucou"
+  ) {
+    return "Bonjour ! 👋 Bienvenue dans LA MAISON UNIVERS AI. Je suis heureux de t'accueillir. Que souhaites-tu apprendre aujourd'hui ?";
+  }
+
+  if (q.includes("informatique") || q.includes("html")) {
+    return "💻 L'informatique permet de traiter des informations et de créer des outils numériques. HTML sert notamment à construire la structure des pages web. Continue à apprendre et à pratiquer !";
   }
 
   if (q.includes("merci")) {
-    return "Avec plaisir ! 😊 Continue à apprendre et à poser des questions. " +
-      "La connaissance est une grande richesse.";
+    return "Avec plaisir ! 😊 Continue d'apprendre et de développer tes idées avec LA MAISON UNIVERS AI.";
   }
 
-  if (q.includes("aide") || q.includes("que peux tu faire")) {
-    return "Je peux t'aider avec des leçons de mathématiques, sciences, " +
-      "français, histoire et des connaissances sur le Mali et Bamako. " +
-      "Je possède aussi une calculatrice et une leçon quotidienne.";
-  }
+  return "Merci pour ta question ! 😊 LA MAISON UNIVERS AI est un projet créé par Mathias Diarra à Bamako, au Mali. Même si je ne connais pas encore la réponse à cette question dans ma bibliothèque locale, tu peux continuer à apprendre, à réfléchir et à développer tes connaissances. Chaque grande invention commence par une idée !";
+}
 
-  // Détection des matières
-  if (q.includes("math") || q.includes("calcul") ||
-      q.includes("nombre relatif") || q.includes("equation")) {
-    return lessons.maths;
-  }
-
-  if (q.includes("science") || q.includes("cellule") ||
-      q.includes("vivant") || q.includes("biologie")) {
-    return lessons.science;
-  }
-
-  if (q.includes("francais") || q.includes("grammaire") ||
-      q.includes("conjugaison") || q.includes("verbe")) {
-    return lessons.francais;
-  }
-
-  if (q.includes("histoire") || q.includes("empire") ||
-      q.includes("soundiata") || q.includes("songhai")) {
-    return lessons.histoire;
-  }
-
-  if (q.includes("bamako")) {
-    return lessons.bamako;
-  }
-
-  if (q.includes("mali") || q.includes("malien")) {
-    return lessons.mali;
-  }
-
-  if (q.includes("lecon du jour")) {
-    return getDailyLessonHTML();
-  }
-
-  return "Bonne question ! 😊 Je suis encore une version éducative " +
-    "autonome qui utilise les leçons intégrées dans ce fichier. " +
-    "Essaie de demander : maths, science, français, histoire, Mali, " +
-    "Bamako ou « Qui t'a créé ? ».";
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
 }
 
 function sendMessage() {
-  const input = document.getElementById("question");
-  const question = input.value.trim();
-
+  const question = questionInput.value.trim();
   if (!question) return;
 
   addMessage(question, "user");
-  input.value = "";
+  questionInput.value = "";
 
   const answer = getAnswer(question);
   addMessage(answer, "bot");
 }
 
-// ======================================
-// 4. LEÇON DU JOUR
-// ======================================
-
-const dailyLessons = [
-  {
-    title: "Le système solaire",
-    content: "Le système solaire est constitué du Soleil et des corps célestes qui gravitent autour de lui. La Terre est la troisième planète à partir du Soleil."
-  },
-  {
-    title: "L'eau dans la nature",
-    content: "L'eau circule dans la nature grâce au cycle de l'eau : évaporation, condensation, précipitations et ruissellement."
-  },
-  {
-    title: "La respiration humaine",
-    content: "La respiration permet à l'organisme de recevoir du dioxygène et de rejeter du dioxyde de carbone. Les poumons jouent un rôle essentiel."
-  },
-  {
-    title: "La photosynthèse",
-    content: "Les plantes vertes utilisent la lumière du Soleil, l'eau et le dioxyde de carbone pour fabriquer leur matière organique. Elles libèrent du dioxygène."
-  },
-  {
-    title: "L'électricité",
-    content: "Le courant électrique est un déplacement de charges électriques. Un circuit simple comprend une source d'énergie, des fils conducteurs et un récepteur."
-  },
-  {
-    title: "Les états de la matière",
-    content: "La matière existe principalement sous trois états : solide, liquide et gazeux. L'eau peut passer d'un état à l'autre selon la température."
-  },
-  {
-    title: "Le corps humain",
-    content: "Le corps humain possède plusieurs systèmes qui travaillent ensemble : système digestif, respiratoire, circulatoire et nerveux."
-  }
-];
-
-function getDailyLessonHTML() {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const day = Math.floor((now - start) / 86400000);
-  const index = day % dailyLessons.length;
-  const lesson = dailyLessons[index];
-
-  return "<strong>🔬 " + lesson.title + "</strong><br><br>" +
-    lesson.content +
-    "<br><br><strong>Question :</strong> " +
-    "Peux-tu expliquer cette leçon avec tes propres mots ?";
+function ask(question) {
+  questionInput.value = question;
+  sendMessage();
+  document.getElementById("assistant").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-function showDailyLesson() {
-  document.getElementById("dailyLesson").innerHTML =
-    getDailyLessonHTML();
+function showSection(id) {
+  const section = document.getElementById(id);
+  if (section) {
+    section.scrollIntoView({ behavior: "smooth" });
+  }
 }
-
-// ======================================
-// 5. CALCULATRICE
-// ======================================
-
-function calculate(operator) {
-  const firstText = document.getElementById("number1").value;
-  const secondText = document.getElementById("number2").value;
-  const output = document.getElementById("calcResult");
-
-  if (firstText === "" || secondText === "") {
-    output.textContent = "⚠️ Entre les deux nombres avant de calculer.";
-    return;
-  }
-
-  const a = Number(firstText);
-  const b = Number(secondText);
-
-  if (!Number.isFinite(a) || !Number.isFinite(b)) {
-    output.textContent = "⚠️ Entre des nombres valides.";
-    return;
-  }
-
-  let result;
-
-  switch(operator) {
-    case "+":
-      result = a + b;
-      break;
-    case "-":
-      result = a - b;
-      break;
-    case "*":
-      result = a * b;
-      break;
-    case "/":
-      if (b === 0) {
-        output.textContent = "⚠️ Division par zéro impossible.";
-        return;
-      }
-      result = a / b;
-      break;
-    default:
-      return;
-  }
-
-  output.textContent =
-    "Résultat : " + a + " " +
-    (operator === "*" ? "×" : operator === "/" ? "÷" : operator) +
-    " " + b + " = " + Number(result.toPrecision(12));
-}
-
-// Affichage automatique de la leçon du jour
-showDailyLesson();
-
 </script>
+
 </body>
 </html>
