@@ -1,210 +1,303 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071426">
-  <title>LA MAISON UNIVERS AI</title>
+<!-- PARTIE 3 : NAVIGATION ET SUPABASE -->
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://cewbsshgyaaofoqmywbfd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_0C2634cGa6sr-jhaMNxqng_1-d09c3M";
 
-  <style>
-    * {
-      box-sizing: border-box;
+let supabaseClient = null;
+let currentUser = null;
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  if (pageId === "espace") {
+    loadProfile();
+  }
+}
+
+function showMessage(message) {
+  const element = document.getElementById("accountMessage");
+  if (element) element.textContent = message;
+}
+
+async function initializeSupabase() {
+  const status = document.getElementById("connectionStatus");
+
+  try {
+    if (!window.supabase) {
+      throw new Error("La bibliothèque Supabase ne se charge pas.");
     }
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #071426;
-      color: white;
-    }
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-    header {
-      background: #102746;
-      padding: 20px 15px;
-      text-align: center;
-      border-bottom: 1px solid #294768;
-    }
+    const { data, error } = await supabaseClient.auth.getSession();
 
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 23px;
-    }
+    if (error) throw error;
 
-    header p {
-      margin: 5px 0;
-      color: #cbd8e8;
-    }
+    currentUser = data.session ? data.session.user : null;
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px;
-      background: #0b1d34;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+    status.textContent = "Supabase est connecté.";
+    status.style.color = "#75e6a5";
 
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 12px 15px;
-      background: #1769aa;
-      color: white;
-      font-size: 14px;
-      cursor: pointer;
-    }
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      currentUser = session ? session.user : null;
+      updateProfileDisplay();
+    });
 
-    button:hover {
-      background: #258bd8;
-    }
+    updateProfileDisplay();
 
-    button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
+  } catch (error) {
+    status.textContent = "Erreur Supabase : " + error.message;
+    status.style.color = "#ff8585";
+  }
+}
 
-    main {
-      max-width: 850px;
-      margin: 20px auto;
-      padding: 15px;
-    }
+async function signUp() {
+  if (!supabaseClient) {
+    showMessage("Supabase n'est pas encore connecté.");
+    return;
+  }
 
-    .card {
-      background: #102746;
-      border: 1px solid #294768;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 15px;
-    }
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const fullAddress = document.getElementById("fullAddress").value.trim();
+  const country = document.getElementById("country").value.trim();
+  const age = document.getElementById("age").value;
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
 
-    .page {
-      display: none;
-    }
+  if (!firstName || !lastName || !fullAddress ||
+      !country || !age || !phone || !email || !password) {
+    showMessage("Remplis tous les champs.");
+    return;
+  }
 
-    .page.active {
-      display: block;
-    }
+  if (Number(age) < 1 || Number(age) > 120) {
+    showMessage("Vérifie ton âge.");
+    return;
+  }
 
-    h2 {
-      color: #75c5ff;
-    }
+  if (password.length < 6) {
+    showMessage("Le mot de passe doit contenir au moins 6 caractères.");
+    return;
+  }
 
-    input, textarea, select {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      margin: 10px 0;
-      border: 1px solid #45617e;
-      border-radius: 8px;
-      background: #071426;
-      color: white;
-      font-size: 15px;
-    }
+  showMessage("Création du compte en cours...");
 
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          first_name: firstName,
+          last_name: lastName,
+          full_address: fullAddress,
+          country,
+          age: Number(age),
+          phone
+        }
+      }
+    });
 
-    .status {
-      text-align: center;
-      padding: 10px;
-      color: #9bd5ff;
-    }
+    if (error) throw error;
 
-    .muted {
-      color: #bdcde0;
-      line-height: 1.6;
-    }
+    if (data.user) {
+      if (data.session) {
+        const { error: profileError } = await supabaseClient
+          .from("profiles")
+          .upsert({
+            id: data.user.id,
+            first_name: firstName,
+            last_name: lastName,
+            full_address: fullAddress,
+            country,
+            age: Number(age),
+            phone,
+            email
+          });
 
-    .action {
-      width: 100%;
-      margin-top: 8px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px 12px;
-      color: #bdcde0;
-      border-top: 1px solid #294768;
-      margin-top: 30px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 500px) {
-      nav button {
-        flex: 1 1 42%;
+        if (profileError) {
+          showMessage("Compte créé, mais profil non enregistré : " + profileError.message);
+          return;
+        }
       }
 
-      header h1 {
-        font-size: 20px;
-      }
+      showMessage(
+        data.session
+          ? "Ton compte est créé et connecté !"
+          : "Compte créé. Vérifie ton e-mail pour confirmer ton inscription."
+      );
     }
-  </style>
-</head>
 
-<body>
+  } catch (error) {
+    showMessage("Erreur : " + error.message);
+  }
+}
 
-<header>
-  <h1>🏠 LA MAISON UNIVERS AI</h1>
-  <p>Une maison pleine d'idées et de connaissances 🌍</p>
-  <p>Créateur : Mathias Diarra 🇲🇱</p>
-</header>
+async function signIn() {
+  if (!supabaseClient) {
+    showMessage("Supabase n'est pas connecté.");
+    return;
+  }
 
-<nav>
-  <button onclick="showPage('accueil')">Accueil</button>
-  <button onclick="showPage('compte')">👤 Mon compte</button>
-  <button onclick="showPage('assistant')">🤖 Assistant IA</button>
-  <button onclick="showPage('communaute')">🌍 Communauté</button>
-  <button onclick="showPage('services')">🛠️ Services</button>
-  <button onclick="showPage('espace')">Mon espace</button>
-</nav>
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
-<div id="connectionStatus" class="status">
-  Connexion à Supabase...
-</div>
+  if (!email || !password) {
+    showMessage("Entre ton e-mail et ton mot de passe.");
+    return;
+  }
 
-<main>
+  showMessage("Connexion en cours...");
 
-<section id="accueil" class="page active">
-  <div class="card">
-    <h2>Bienvenue dans la maison !</h2>
-    <p class="muted">
-      Découvre un espace pour apprendre, partager des idées
-      et construire des projets.
-    </p>
-  </div>
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  <div class="card">
-    <h2>🌍 Le Grand Salon</h2>
-    <p class="muted">
-      Un espace pour échanger et partager avec la communauté.
-    </p>
-    <button onclick="showPage('communaute')">Entrer dans le Grand Salon</button>
-  </div>
+    if (error) throw error;
 
-  <div class="card">
-    <h2>🤖 Assistant IA</h2>
-    <p class="muted">Pose tes questions à l'assistant.</p>
-    <button onclick="showPage('assistant')">Parler à l'assistant</button>
-  </div>
+    currentUser = data.user;
+    showMessage("Connexion réussie !");
+    showPage("espace");
+    await loadProfile();
 
-  <div class="card">
-    <h2>👤 Ton espace personnel</h2>
-    <p class="muted">Retrouve les informations de ton compte.</p>
-    <button onclick="showPage('espace')">Mon espace</button>
-  </div>
-</section>
-</main>
-</body>
-</html>
+  } catch (error) {
+    showMessage("Erreur de connexion : " + error.message);
+  }
+}
 
+async function signInGoogle() {
+  if (!supabaseClient) {
+    showMessage("Supabase n'est pas connecté.");
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) throw error;
+
+  } catch (error) {
+    showMessage("Erreur Google : " + error.message);
+  }
+}
+
+async function resetPassword() {
+  if (!supabaseClient) {
+    showMessage("Supabase n'est pas connecté.");
+    return;
+  }
+
+  const email = document.getElementById("loginEmail").value.trim();
+
+  if (!email) {
+    showMessage("Entre ton adresse e-mail dans le champ de connexion.");
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+
+    if (error) throw error;
+
+    showMessage("Un e-mail de réinitialisation a été envoyé si cette adresse existe.");
+
+  } catch (error) {
+    showMessage("Erreur : " + error.message);
+  }
+}
+
+async function loadProfile() {
+  const output = document.getElementById("profileInfo");
+
+  if (!output) return;
+
+  if (!supabaseClient || !currentUser) {
+    output.textContent = "Tu n'es pas connecté.";
+    return;
+  }
+
+  output.textContent = "Chargement du profil...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .select("first_name,last_name,full_address,country,age,phone,email")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      output.textContent = "Profil non trouvé. Vérifie la table profiles.";
+      return;
+    }
+
+    output.textContent =
+      "Prénom : " + (data.first_name || "") +
+      " | Nom : " + (data.last_name || "") +
+      " | Pays : " + (data.country || "") +
+      " | E-mail : " + (data.email || currentUser.email || "");
+
+  } catch (error) {
+    output.textContent = "Erreur de profil : " + error.message;
+  }
+}
+
+function updateProfileDisplay() {
+  const output = document.getElementById("profileInfo");
+
+  if (!output) return;
+
+  if (!currentUser) {
+    output.textContent = "Tu n'es pas connecté.";
+  } else {
+    output.textContent = "Connecté avec : " + currentUser.email;
+  }
+}
+
+async function signOut() {
+  if (!supabaseClient) return;
+
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    currentUser = null;
+    showMessage("Tu es déconnecté.");
+    showPage("accueil");
+    updateProfileDisplay();
+
+  } catch (error) {
+    showMessage("Erreur de déconnexion : " + error.message);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", initializeSupabase);
+        </script>
+        
